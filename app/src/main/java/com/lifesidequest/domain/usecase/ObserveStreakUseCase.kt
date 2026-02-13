@@ -1,0 +1,12 @@
+﻿package com.lifesidequest.domain.usecase
+
+import com.lifesidequest.domain.repository.SettingsRepository
+import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
+
+class ObserveStreakUseCase @Inject constructor(
+    private val settingsRepository: SettingsRepository,
+) {
+    operator fun invoke(): Flow<Int> = settingsRepository.observeDailyStreak()
+}
+
